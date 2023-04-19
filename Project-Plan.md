@@ -13,10 +13,10 @@ After the genome has been assembled it needs to be quality assesed, which will b
 Prokka will then be used to annotate the structure and function of the genetic material. 
 
 #### 4. Synteny comparison
-After the annotation there will be a comparison with a closely related genome with perhaps blastn to study the synteny. 
+After the annotation there will be a comparison with a closely related genome with blastn to study the synteny and then using the ACT tool to visualize  the comparison. 
 
 #### 5. Mapping and Gene Expression Analysis
-The final part in this project will be to to map the RNA-seq to the now annotated genome with the BWA software, and then analyse the gene expression with Htseq which will count the ammount of reads that map to each gene. 
+The final part in this project will be to map the RNA-seq to the now annotated genome with the BWA software, and then count the ammount of reads that map to each gene with Htseq and then lastly analyse the gene expression with DESeq2. Before using BWA, it is necessary to quality check and trim the Illumina raw RNA-reads to filter and make the RNA-seq ready for the mapping. FastQC will be used for the quality check and Trimmomatic for the trimming. 
 
 
 ## Time Plan
@@ -29,13 +29,15 @@ The plan is to do the quality control, preprocessing, and the assembly with Canu
 There is supposed to be a scheduled easter break this week but if the work from week 1 isn't done yet the plan is to finish it this week. 
 
 #### Week 3 (10-14 of April)
-The assembly evalution with Quast will be done here since it should take eless than 15 minutes according to the manual. It could be interesting to check MUMmerplot as well to evaluate the assembly since this software only should take less than 5 minutes and will give more input to the evaluation. After the evaluation the annotation will also be done in this week since this process also takes just a few minutes. If everything goes as planned then the BWA software for mapping will be run as well since this process takes around 5 hrs. It would be optimal to do it this week since next week also has another long analysis step (differential expression with Htseq).
-
+The assembly evalution with Quast will be done here since it should take eless than 15 minutes according to the manual. It could be interesting to check MUMmerplot as well to evaluate the assembly since this software only should take less than 5 minutes and will give more input to the evaluation. After the evaluation the annotation will also be done in this week since this process also takes just a few minutes. If everything goes as planned then I will start with the Illumina raw RNA-reads. The quality check with FastQC as well as the trimming with Trimmomatic will be done since they shouldn't take more than 30 minutes together. 
 
 #### Week 4 (17-21 of April)
-In this week the plan is to run the differential expression with Htseq which will take around 8 hrs. If everything goes as planned all runs should be done by this. This might be to optimistic, but this is the preliminary goal. 
+In this week the plan is to run the BWA software for mapping since this process takes around 5 hrs. It would be optimal to do it early in the week since counting the reads for each gene with Htseq will take around 8 hrs. 
 
-#### Week 5, 6, 7, 8 (24 of April to 17 of May)
+#### Week 5 (24-28 of April)
+If everything goes as planned then the only part left is to use DESeq2 to analyse the differential expression. An R script needs to be written and I'm not sure how long that will take, but there is time so it should be fine. By now, all runs should be done by the end of this. This might be to optimistic, but this is the preliminary goal. 
+
+#### Week 6, 7, 8 (1-17 of May)
 Here the data analysis together with the development of the wiki page for the results and dicussion will be made. Everything in the project should be done by the 17th of May. 
 
 
