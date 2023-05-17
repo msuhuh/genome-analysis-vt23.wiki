@@ -52,37 +52,23 @@ The following table below is a summary from QUAST's output. The full report can 
 
 | Misassemblies| assembly_canu.contigs |
 |----------|----------|
-|   Genome fraction (%)|   3749 |   
-|   tig00000002 |   16 |
-|   Genome fraction (%)|   3749 |   
-|   tig00000002 |   16 |
-|   Genome fraction (%)|   3749 |   
-|   tig00000002 |   16 |
-|   Genome fraction (%)|   3749 |   
-|   tig00000002 |   16 |
+|   # misassemblies | 1 |   
+|   Misassembled contigs length | 2565741 |
 
+| Mismatches | assembly_canu.contigs |
+|----------|----------|
+|   # mismatches per 100 kbp | 0.12|   
+|   # indels per 100 kbp | 10.84 |
+|   # N's per 100 kbp | 0 |   
 
+| Statistics without reference| assembly_canu.contigs |
+|----------|----------|
+|   # contigs | 2 |
+|   Largest contig | 2565741 |   
+|   Total length | 2614415 |
+|   Total length (>= 1000 bp) | 2614415 |
+|   Total length (>= 10000 bp) | 2614415 |   
+|   Total length (>= 50000 bp) | 2565741|
 
-
-
-
-
-|  
-# misassemblies | 1
-Misassembled contigs length | 2565741
-Mismatches |  
-# mismatches per 100 kbp | 0.12
-# indels per 100 kbp | 10.84
-# N's per 100 kbp | 0
-Statistics without reference |  
-# contigs | 2
-Largest contig | 2565741
-Total length | 2614415
-Total length (>= 1000 bp) | 2614415
-Total length (>= 10000 bp) | 2614415
-Total length (>= 50000 bp) | 2565741
-
-<!--EndFragment-->
-</body>
-</html>
+This quast report confirms the quality of the assembly; The contigs cover almost all the reference genome since the genome fraction value is very high and the duplication ratio is close to 1, and they do not overlap that much. One can also see that there is one missassembly and several indels. 
 
