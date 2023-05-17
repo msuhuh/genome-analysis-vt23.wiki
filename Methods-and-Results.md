@@ -113,3 +113,8 @@ The same species, but a different strain, was used for the comparison. The Ml-04
 where `-query` is the query genome which in this case is the Canu assembly, `-subject` is the subject genome which in this case is the Ml-04 strain assembly, `-outfmt` is the type of format the comparison file should be in, where 6 is tabulated, and `-out` is the path and prefix for the output. 
 
 
+    for file in "$in_folder"/*.fastq.gz; do
+      fastqc -t 4 -o "$out_folder" "$file"
+    done
+
+
