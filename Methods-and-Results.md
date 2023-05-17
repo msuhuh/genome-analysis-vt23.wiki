@@ -22,3 +22,22 @@ The assembly produced two different contigs:
 
 As can be seen in the table above, tig00000001 seems to contain the genome since 
 the size is very similar to the genome in the paper which is 2.58 million bp.
+
+# Assembly Evaluation
+
+An assembly evaluation is needed to assess the quality of it.
+
+## Quast
+
+#### Method
+The software QUAST was used to generate a summary report of different metrics, plots of Nx, NGx, Cumulative length, GC content
+Misassemblies, among others. Below is the command that was used to run QUAST:
+
+`quast.py $in_file -o $out_folder -r $ref_file`
+
+where `in_file` is the genome assembly produced from Canu, `-o` is the output directory and `-r`is the reference genome from the paper. 
+
+#### Results
+
+The following table is a summary report from QUAST's output. The full report can be found 
+
