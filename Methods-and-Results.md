@@ -115,6 +115,13 @@ where `-query` is the query genome which in this case is the Canu assembly, `-su
 
 #### Results
 
+In the figure below one can observe the ACT visualizaion between the assembly from Canu and the ML-04 strain of L. ferriphilum.
+
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/05_synteny_comparison/act.png)
+
+As can be observed, there is a high level of similarity between the two strains. The red shows homology, the blue is one iverion and there seems to be som indels which are characteristaclly shown by the white blank V-spaces. Overall there is a generally high level of conservation. 
+
+
 # Preprocessing of RNA reads
 
 A synteny comparison was conducted in order to observe the conservation of homologs. 
