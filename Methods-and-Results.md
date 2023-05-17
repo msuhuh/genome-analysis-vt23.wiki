@@ -119,7 +119,7 @@ In the figure below one can observe the ACT visualizaion between the assembly fr
 
 ![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/05_synteny_comparison/act.png)
 
-As can be observed, there is a high level of similarity between the two strains. The red shows homology, the blue is one iverion and there seems to be som indels which are characteristaclly shown by the white blank V-spaces. Overall there is a generally high level of conservation. 
+As can be observed, there is a high level of similarity between the two strains. The red shows homology, the blue is one inversion and there seems to be som indels which are characteristaclly shown by the white blank V-spaces. Overall there is a generally high level of conservation. 
 
 
 # Preprocessing of RNA reads
