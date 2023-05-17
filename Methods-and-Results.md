@@ -156,4 +156,36 @@ ERR2036633_1 | 56% | 24900532|
 ERR2036633_2 | 56% | 24900532| 
 
 
+# Mapping reads to assembly
+
+After the RNA reads were been trimmed they were mapped back to the assembled genome. 
+
+## BWA and Samtools
+
+#### Method
+The mapping was done by using BWA. The assembled genome from Canu was mapped together with the paired reads by trimmomatic by using this command:
+
+    for read_file in $reads_folder/*.fastq.gz; do
+      # EXTRACT THE FILENAME WITHOUT EXTENSION
+      filename=$(basename "$read_file" .fastq.gz)
+
+      # MAP READS TO THE GENOME AND DIRECTLY CONVERT TO BAM FORMAT
+      bwa mem -t 4 $canu_in_file $read_file | samtools view -bS - > "$out_folder/${filename}.bam"
+
+      # SORT THE BAM FILE
+      samtools sort "$out_folder/${filename}.bam" -o "$out_folder/${filename}.sorted.bam"
+
+      # INDEX THE SORTED BAM FILE
+      samtools index "$out_folder/${filename}.sorted.bam"
+    done
+
+
+# Counting reads
+
+After the mapping one needs to count 
+HtSeq comes in after we have aligned each read to the genome that was assembled in the beginning. Now we wish to count how many reads that where assigned to each and every feature in the genome. For this we cannot use the standard contig file with the genomic sequence but rather the annotated .gff file along with the previously created bam files. This will give rise to a tabular file with the number of counted reads for each feature for each sample taken. In my case there will be five different samples and a subset of the file can be seen in the figure below.
+## BWA and Samtools
+
+#### Method
+
 
