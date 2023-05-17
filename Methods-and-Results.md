@@ -39,5 +39,50 @@ where `in_file` is the genome assembly produced from Canu, `-o` is the output di
 
 #### Results
 
-The following table is a summary report from QUAST's output. The full report can be found 
+The following table below is a summary from QUAST's output. The full report can be found [here](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/02_assembly_evaluation/report.pdf). 
+
+| Genome statistics| assembly_canu.contigs |
+|----------|----------|
+|   Genome fraction (%)|   97.567|   
+|   Duplication ratio |   1.007 |
+|   Largest alignment | 1797172 |   
+|   Total aligned length | 2565741 |
+|   NGA50 | 1797172 |   
+|   LGA50 | 1 |
+
+| Misassemblies| assembly_canu.contigs |
+|----------|----------|
+|   Genome fraction (%)|   3749 |   
+|   tig00000002 |   16 |
+|   Genome fraction (%)|   3749 |   
+|   tig00000002 |   16 |
+|   Genome fraction (%)|   3749 |   
+|   tig00000002 |   16 |
+|   Genome fraction (%)|   3749 |   
+|   tig00000002 |   16 |
+
+
+
+
+
+
+
+|  
+# misassemblies | 1
+Misassembled contigs length | 2565741
+Mismatches |  
+# mismatches per 100 kbp | 0.12
+# indels per 100 kbp | 10.84
+# N's per 100 kbp | 0
+Statistics without reference |  
+# contigs | 2
+Largest contig | 2565741
+Total length | 2614415
+Total length (>= 1000 bp) | 2614415
+Total length (>= 10000 bp) | 2614415
+Total length (>= 50000 bp) | 2565741
+
+<!--EndFragment-->
+</body>
+</html>
 
