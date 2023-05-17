@@ -135,4 +135,22 @@ A synteny comparison was conducted in order to observe the conservation of homol
       fastqc -t 4 -o "$out_folder" "$file"
     done
 
+#### Results
+
+In the table below one can find general statisics of the quality of the raw RNA reads. 
+
+Sample Name | % GC | Total seq | 
+-- | -- | -- | 
+ERR2036629_1 | 56% | 24278349| 
+ERR2036629_2 | 56% | 24278349| 
+ERR2036630_1 | 56% | 25190273 | 
+ERR2036630_2 | 56% | 25190273 | 
+ERR2036631_1 | 52% | 20554133 |
+ERR2036631_2 | 52% | 20554133 | 
+ERR2036632_1 | 52% | 27121727 | 
+ERR2036632_2 | 51% | 27121727 | 
+ERR2036633_1 | 56% | 24900532| 
+ERR2036633_2 | 56% | 24900532| 
+
+
 
