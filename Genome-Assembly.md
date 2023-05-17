@@ -1,3 +1,8 @@
-In the paper by Christel et al.; Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilum, which can be found 
+In the paper by Christel et al.; Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilum, which can be found [here](https://journals.asm.org/doi/10.1128/AEM.02091-17), the researchers performed whole genome sequencing using two PabBio SMRT cells to get short reads of the DNA strain of Leptospirillum ferriphilum. 
 
-This project reproduces the analyses on the following paper by Christel et al.; Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilum, which can be found
+In this project, the following was made to assemble the genome:
+De novo assembly was done with the software Canu since the DNA was sequenced using PacBio. Usually quality control and preprocessing of the reads would have to be made but since Canu covers this there was no need to do it before using the software. In the following command one can see the Canu pipeline that was used: 
+
+`canu -d $out_folder -p assembly_canu genomeSize=2.58m useGrid=false maxThreads=4 -raw -pacbio $in_file`
+
+where `-d` is the directory where the output will be sent to, `-p` is the prefix that the outouts will have, `genomeSize` is the estimated genome size of 2.58 million bp (as mentioned in the paper), `useGrid=fale` is an instruction that tells Canu not to distribute the computational workload across multiple computing nodes, `maxThreads=4` tells Canu to use a maximum of four CPU cores, `raw` tells Canu that the input files are raw reads, and `pacbio` tells Canu that the reads are from PacBio. 
