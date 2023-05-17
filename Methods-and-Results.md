@@ -89,9 +89,9 @@ By using the software Prokka it enabled the finding of which genes were responsi
 
 where `--prefix` is the prefix that the output will get, `--outdir` is the directory where the output will be sent to, `--force` is used to forcefully overwrite existing output files if they already exist., `--cpus` is the amount of CPU's that will be used, and `$in_file` is the assembly from Canu. 
 
-In the following table below, a summary of the annotation can be found. It compares the results from Prokka to the ones from Christel et al..:
+In the following table below, a summary of the annotation can be found. It compares the results from Prokka to the ones from the paper:
 
-  | Project | Article
+  | Project | Paper
 -- | -- | --
 Total nº of genes | 2660  | 2541
 CDS | 2605 | 2486
@@ -99,5 +99,17 @@ rRNA | 6 | 6
 tRNA | 48 | 48
 tmRNA | 1 | 1
 
+
+# Synteny Comparison
+
+A synteny comparison was conducted in order to observe the conservation of homologs. 
+
+## BLASTN and ACT
+ 
+The same species, but a different strain, was used for the comparison. The Ml-04 strain of L. ferriphilum strain was used in the paper and it was completely assembled and available on NCBI, hence this strain was chosen. The comparison was done by running this BLASTN pipeline:
+
+`blastn -query $canu_in_file -subject $ref_in_file -outfmt 6 -out $out_folder/blastn_comparison.txt`
+
+where `-query` is the query genome which in this case is the Canu assembly, `-subject` is the subject genome which in this case is the Ml-04 strain assembly, `-outfmt` is the type of format the comparison file should be in, where 6 is tabulated, and `-out` is the path and prefix for the output. 
 
 
