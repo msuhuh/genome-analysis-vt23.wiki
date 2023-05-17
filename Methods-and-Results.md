@@ -182,10 +182,6 @@ The mapping was done by using BWA. The assembled genome from Canu was mapped tog
 
 # Counting reads
 
-After the mapping one needs to count 
-HtSeq comes in after we have aligned each read to the genome that was assembled in the beginning. Now we wish to count how many reads that where assigned to each and every feature in the genome. For this we cannot use the standard contig file with the genomic sequence but rather the annotated .gff file along with the previously created bam files. This will give rise to a tabular file with the number of counted reads for each feature for each sample taken. In my case there will be five different samples and a subset of the file can be seen in the figure below.
-## BWA and Samtools
-
 #### Method
 
 
