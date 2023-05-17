@@ -73,5 +73,31 @@ The following table below is a summary from QUAST's output. The full report can 
 This quast report confirms the quality of the assembly; The contigs cover almost all the reference genome since the genome fraction value is very high and the duplication ratio is close to 1, and they do not overlap that much. One can also see that there is one missassembly and several indels. 
 
 In the figure below one can see the GC content of the assembly and the reference genome:
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/02_assembly_evaluation/gc%20content%20evaluation.png)
+where the black line is the reference genome and the red line the assembly from Canu. 
+
+One can observe that the GC content for the two genomes are similar, which is around 55%. This should be right since both assemblies have been put together by the same reads. If the reads were different the content would probably differ more in percentage. 
+
+# Assembly Annotation
+
+After the assembly evaluation a structural annotation was conducted in order to locate the genes in the genome and get their functional annotation. 
+## Prokka
+ 
+By using the software Prokka it enabled the finding of which genes were responsible for L. ferriphilum's characteristic metabolism. The command below shows the Prokka pipeline that was used:
+
+`prokka --prefix $out_file --outdir $out_folder --force --cpus 2 $in_file`
+
+where `--prefix` is the prefix that the output will get, `--outdir` is the directory where the output will be sent to, `--force` is used to forcefully overwrite existing output files if they already exist., `--cpus` is the amount of CPU's that will be used, and `$in_file` is the assembly from Canu. 
+
+In the following table below, a summary of the annotation can be found. It compares the results from Prokka to the ones from Christel et al..:
+
+  | Project | Article
+-- | -- | --
+Total nº of genes | 2660  | 2541
+CDS | 2605 | 2486
+rRNA | 6 | 6
+tRNA | 48 | 48
+tmRNA | 1 | 1
+
 
 
