@@ -72,3 +72,6 @@ The following table below is a summary from QUAST's output. The full report can 
 
 This quast report confirms the quality of the assembly; The contigs cover almost all the reference genome since the genome fraction value is very high and the duplication ratio is close to 1, and they do not overlap that much. One can also see that there is one missassembly and several indels. 
 
+In the figure below one can see the GC content of the assembly and the reference genome:
+
+
