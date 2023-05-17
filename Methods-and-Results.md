@@ -83,11 +83,14 @@ One can observe that the GC content for the two genomes are similar, which is ar
 After the assembly evaluation a structural annotation was conducted in order to locate the genes in the genome and get their functional annotation. 
 ## Prokka
  
+#### Method
 By using the software Prokka it enabled the finding of which genes were responsible for L. ferriphilum's characteristic metabolism. The command below shows the Prokka pipeline that was used:
 
 `prokka --prefix $out_file --outdir $out_folder --force --cpus 2 $in_file`
 
 where `--prefix` is the prefix that the output will get, `--outdir` is the directory where the output will be sent to, `--force` is used to forcefully overwrite existing output files if they already exist., `--cpus` is the amount of CPU's that will be used, and `$in_file` is the assembly from Canu. 
+
+#### Results
 
 In the following table below, a summary of the annotation can be found. It compares the results from Prokka to the ones from the paper:
 
