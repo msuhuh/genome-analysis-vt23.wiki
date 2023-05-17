@@ -105,12 +105,23 @@ tmRNA | 1 | 1
 A synteny comparison was conducted in order to observe the conservation of homologs. 
 
 ## BLASTN and ACT
- 
+
+#### Method 
 The same species, but a different strain, was used for the comparison. The Ml-04 strain of L. ferriphilum strain was used in the paper and it was completely assembled and available on NCBI, hence this strain was chosen. The comparison was done by running this BLASTN pipeline:
 
 `blastn -query $canu_in_file -subject $ref_in_file -outfmt 6 -out $out_folder/blastn_comparison.txt`
 
 where `-query` is the query genome which in this case is the Canu assembly, `-subject` is the subject genome which in this case is the Ml-04 strain assembly, `-outfmt` is the type of format the comparison file should be in, where 6 is tabulated, and `-out` is the path and prefix for the output. 
+
+#### Results
+
+# Preprocessing of RNA reads
+
+A synteny comparison was conducted in order to observe the conservation of homologs. 
+
+## FastQC and Trimmomatic
+
+#### Method 
 
 
     for file in "$in_folder"/*.fastq.gz; do
