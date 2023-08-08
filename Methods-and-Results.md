@@ -10,7 +10,7 @@ De novo assembly was done with the software Canu since the DNA was sequenced usi
 
 `canu -d $out_folder -p assembly_canu genomeSize=2.58m useGrid=false maxThreads=4 -raw -pacbio $in_file`
 
-where `-d` is the directory where the output will be sent to, `-p` is the prefix that the outouts will have, `genomeSize` is the estimated genome size of 2.58 million bp (as mentioned in the paper), `useGrid=fale` is an instruction that tells Canu not to distribute the computational workload across multiple computing nodes, `maxThreads=4` tells Canu to use a maximum of four CPU cores, `-raw` tells Canu that the input files are raw reads, and `-pacbio` tells Canu that the reads are from PacBio. 
+where `-d` is the directory where the output will be sent to, `-p` is the prefix that the outputs will have, `genomeSize` is the estimated genome size of 2.58 million bp (as mentioned in the paper), `useGrid=fale` is an instruction that tells Canu not to distribute the computational workload across multiple computing nodes, `maxThreads=4` tells Canu to use a maximum of four CPU cores, `-raw` tells Canu that the input files are raw reads, and `-pacbio` tells Canu that the reads are from PacBio. 
 
 #### Results
 The assembly produced two different contigs:
