@@ -30,7 +30,7 @@ An assembly evaluation is needed to assess the quality of it.
 ## Quast
 
 #### Method
-The software QUAST was used to generate a summary report of different metrics, plots of Nx, NGx, Cumulative length, GC content
+The software QUAST was used to generate a summary report of different metrics, plots of Nx, NGx, Cumulative length, GC content,
 Misassemblies, among others. Below is the command that was used to run QUAST:
 
 `quast.py $in_file -o $out_folder -r $ref_file`
