@@ -127,12 +127,15 @@ As can be observed, there is a high level of similarity between the two strains.
 
 # Preprocessing of RNA reads
 
-A synteny comparison was conducted in order to observe the conservation of homologs. 
+The researchers cultured Leptosperillum ferriphilum in two ways. One was in a chemostat with ferrous iron (Fe2+) and the the other was in a batch leaching culture with chalcopyrite (CuFeS2). Then they obtained the transcriptome from three chemostat cultures and two leaching cultures in order to get RNA reads. The sequencing was done using IlluminaHiSeq2500 which gave paired-end reads. 
+
+For this project, in order to perform differential expression analysis the data of the RNA reads were preprocessed by running quality checks, trimming, and then running quality checks again in order to compare the quality of the reads before and after trimming. 
 
 ## FastQC and Trimmomatic
 
 #### Method 
 
+The quality checks were run using the software FastQC and then summarized with the software MultiqC, and the trimming was done using Trimmomatic. 
 
     for file in "$in_folder"/*.fastq.gz; do
       fastqc -t 4 -o "$out_folder" "$file"
