@@ -248,9 +248,19 @@ where the x-axis shows the mean number of reads that were mapped to their corres
 The p-value was set to 0.01 and the blue spots represent a p-value less than 0.01 meanwhile the grey points show higher than 0.01, which means that the blue spots are the genes showing statisically significant features. As can be seen in the figure there is a difference between the amount of expressed genes in the different cultures. This means one can conlcude that Leptosperillum ferriphilum is reacting to its environment. With no further information regarding the functional categories from the paper (since the supplemental data attachments were not working) it is hard to identify which these genes are and what feature they have. Also, with no reference data, the cultures are being compared to themselves and therefore one cannot conclude if the continuous culture has decreased its expressen of certain genes or if the mineral culture has increased its expression. The one thing one can conclude though, is that their is a difference in how the two types of cultures are being expressed and that these results are statistically significant. 
 
 
-In the PCA plot below
+In the figure below one may find a PCA plot of the different samples. 
 
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/08_differential_expression/PCAplot.png)
 
+where the axes represent the variance in the difference of the expressions in all the genes together. 
+
+As can be seen there are two clusters containing the different types of cultures, where the mineral cultures are the blue dots to the right and the continuous cultures are the red dots to the left. The PC2 axis shows that the samples from same culture types are quite separeted, but since it only expresses a variance of 9% and the PC1 axis expresses 87% the plot indicates that there is indeed a difference the gene expression in the different types cultures. 
+
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/08_differential_expression/Volcanoplot.png)
+
+The Volcano plot above visualizes the p-value and fold change of the genes between the different types of cultures. With a p-value set at 0.01, the genes with results lower than 0.01 would indicate that the change in the number of expressed genes would be due to a biological difference instead of chance. As for the fold change, it measures the extent of this said difference. So this means that if the fold change is high then it is less likely that the change happened by chance. 
+
+One can see that even though the p-value was at 0.01, which is very low, there were still a lot of genes that showed statistical significance (change didn't happen by chance). There are also more genes on the left side cluster, where the fold change has negative value. This indicates that a lot of the genes have higher expression in the mineral cultures. 
 
 
 
