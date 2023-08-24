@@ -127,7 +127,7 @@ As can be observed, there is a high level of similarity between the two strains.
 
 # Preprocessing of RNA reads
 
-The researchers cultured Leptosperillum ferriphilum in two ways. One was in a chemostat with ferrous iron (Fe2+) and the the other was in a batch leaching culture with chalcopyrite (CuFeS2). Then they obtained the transcriptome from three chemostat cultures and two leaching cultures in order to get RNA reads. The sequencing was done using IlluminaHiSeq2500 which gave paired-end reads. 
+The researchers cultured Leptosperillum ferriphilum in two ways. One was in a chemostat with ferrous iron (Fe2+) and the the other was in a batch leaching culture with chalcopyrite (CuFeS2). Then they obtained the transcriptome from three chemostat (continuous) cultures and two leaching (mineral) cultures in order to get RNA reads. The sequencing was done using IlluminaHiSeq2500 which gave paired-end reads. 
 
 For this project, in order to perform differential expression analysis the data of the RNA reads were preprocessed by running quality checks, trimming, and then running quality checks again in order to compare the quality of the reads before and after trimming. 
 
@@ -148,10 +148,11 @@ With the output from FastQC a summary was obtained by running MultiQQ.
 
 #### Results
 
-In the table below one can find general statisics of the quality of the raw RNA reads from the MultiQC report. 
+In the figure below one can find general statisics of the quality of the raw RNA reads from the MultiQC report. 
 
 ![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_raw/multiqc_raw_stats.jpg)
 
+As can be seen there are two different groups, where the ERR2036629, ERR2036630 and ERR2036633 runs show similar GC and duplicate conent while ERR2036631 and ERR2036632 show similar content. The interesting part here is the GC content, where the first group has it at around 56% GC and the latter around 52% GC. This could indicate that different genes are being expressed because the transcriptomes differ in GC content. Implementing this indication together with the fact that three transcriptomes come from continuous culture, one can conclude that ERR2036629, ERR2036630 and ERR2036633 are from the contunous cultures and ERR2036631 and ERR2036632 are from the mineral culture. 
 
 
 # Mapping reads to assembly
