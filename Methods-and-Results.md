@@ -143,17 +143,25 @@ The quality checks were run using the software FastQC and then summarized with t
 
 where `-t` is the number of threads and `-o` the output directory. 
 
-With the output from FastQC a summary was obtained by running MultiQQ.
+With the output from FastQC a summary was obtained by running MultiQC. After running the quality check trimming was conducted following this pipeline:
 
+    for prefix in "${file_prefixes[@]}"; do
+      r1="${in_folder}/${prefix}_1.fastq.gz"
+      r2="${in_folder}/${prefix}_2.fastq.gz"
+
+      trimmomatic PE -threads 4 \
+        "$r1" "$r2" "$out_folder/trimmed_${prefix}_1.fastq.gz" "$out_folder/unpaired_${prefix}_1.fastq.gz" \
+        "$out_folder/trimmed_${prefix}_2.fastq.gz" "$out_folder/unpaired_${prefix}_2.fastq.gz" \
+        ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 \
+        LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+    done
 
 #### Results
 
-In the figure below one can find general statisics of the quality of the raw RNA reads from the MultiQC report. 
-
-![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_raw/multiqc_raw_stats.jpg)
+In the table below one can find general statisics of the quality of the raw RNA reads from the MultiQC report. 
 
 | Sample Name| % Dups | % GC |
-|----------|----------|
+|----------|----------| ----------|
 |   ERR2036629_1 | 96.3% | 56% |
 |   ERR2036629_2 | 95.8% | 56% |
 |   ERR2036630_1 | 96.8% | 56% |
@@ -167,33 +175,82 @@ In the figure below one can find general statisics of the quality of the raw RNA
 
 As can be seen there are two different groups, where the ERR2036629, ERR2036630 and ERR2036633 runs show similar GC and duplicate conent while ERR2036631 and ERR2036632 show similar content. The interesting part here is the GC content, where the first group has it at around 56% GC and the latter around 52% GC. This could indicate that different genes are being expressed because the transcriptomes differ in GC content. Implementing this indication together with the fact that three transcriptomes come from continuous culture, one can conclude that ERR2036629, ERR2036630 and ERR2036633 are from the contunous cultures and ERR2036631 and ERR2036632 are from the mineral culture. 
 
+As for the quality of the reads, which are shown in the figure below, one can see that the average quality per position has low Phred score in the beginning and the end of the reads. 
+
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_raw/fastqc_per_base_sequence_quality_plot.png)
+
+After trimming the reads the average quality per position is in an acceptable Phred score, as can be seen in the figure below.
+
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_trim/fastqc_per_base_sequence_quality_plot.png)
+
 
 # Mapping reads to assembly
 
-After the RNA reads were been trimmed they were mapped back to the assembled genome. 
+After the RNA reads were trimmed they were mapped back to the assembled genome. 
 
 ## BWA and Samtools
 
 #### Method
 The mapping was done by using BWA. The assembled genome from Canu was mapped together with the paired reads by trimmomatic by using this command:
 
-    for read_file in $reads_folder/*.fastq.gz; do
-      # EXTRACT THE FILENAME WITHOUT EXTENSION
-      filename=$(basename "$read_file" .fastq.gz)
+    bwa index $ref_canu -p lferr
 
-      # MAP READS TO THE GENOME AND DIRECTLY CONVERT TO BAM FORMAT
-      bwa mem -t 4 $canu_in_file $read_file | samtools view -bS - > "$out_folder/${filename}.bam"
-
-      # SORT THE BAM FILE
-      samtools sort "$out_folder/${filename}.bam" -o "$out_folder/${filename}.sorted.bam"
-
-      # INDEX THE SORTED BAM FILE
-      samtools index "$out_folder/${filename}.sorted.bam"
+    # RUN BWA MEM for each pair of paired-end reads
+    # Then pipe them to samtools to create bam files and sort them
+    for i in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633 ERR2117288 ERR2117289 ERR2117290 ERR2117291 ERR2117292
+    do
+    bwa mem -t 4 lferr $in_data${i}_P1.trim.fastq.gz $in_data${i}_P2.trim.fastq.gz | samtools view -S -b | samtools sort -o ${i}.sorted.bam
     done
+
+`$ref_canu` is the assembled genome from canu, and `-p` is the index file name, `-t` is the number of threads and `-S` and `-b` indicate that the inputs are sam files and the output will be in bam format. With the `-o` flag the output is sorted in genome order by sort. 
 
 
 # Counting reads
 
+Counting how many reads that mapped to each annotated feature comes in after the mapping. 
+
+## HTSeq
+
 #### Method
+
+The software HTSeq was used because this step is a computationally heavy job, something UPPMAX could handle due to the module being installed there. 
+Instead of using the standard assembly file like in the mapping procedure the annotated .gff file along with the created bam files were used. The following pipeline was used:
+
+    for i in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633
+    do
+    htseq-count -f bam -r pos -s reverse -t CDS -i ID $in_folder${i}.sorted.bam $annotation_file > $out_folder${i}.txt
+    done
+
+where `-f` tells which format the input data is in, `-r pos` tells the software that the inout data was sorted in position order from the genome, `-s reverse` because the way the data was generated, `-t` is the type of features that will be counted, `i` tells which column should be used as feauture ID. 
+
+
+# Differential expression analysis
+
+The final step is the differential expression analysis which is based around the number of reads that were mapped to the different genomic features. 
+
+## DESeq2
+
+#### Method
+
+The differential expression analysis was conducted with the R package DESeq2 . To use it the output from HTSeq needs to be formatted so the loci act as row names and the counts from each experiment as columns. The code for this procedure, along with the whole differenial expression pipeline, may be found [here](https://github.com/msuhuh/genome-analysis-vt23/blob/main/code/08_defseq2_diff_exp.R). 
+
+After this, combined with using the [metadata](https://github.com/msuhuh/genome-analysis-vt23/blob/main/data/RNA_types_of_culture.txt) to know which type of cultures there are, the differential expression analysis was performed. Different plots were drawn with the results. 
+
+
+#### Results
+
+The figure below shows the result of the DESeq analysis.
+
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/08_differential_expression/DESeq_analysis.png)
+
+where the x-axis shows the mean number of reads that were mapped to their corresponding feature and the y-axis shows the log2 fold change on the form log2(mineral/continuous). This means that the positve side of the y-axis indicates a feature which is being more expressed in the mineral culture and the negative side features being more expressed in the continuous culture.
+
+The p-value was set to 0.01 and the blue spots represent a p-value less than 0.01 meanwhile the grey points show higher than 0.01, which means that the blue spots are the genes showing statisically significant features. As can be seen in the figure there is a difference between the amount of expressed genes in the different cultures. This means one can conlcude that Leptosperillum ferriphilum is reacting to its environment. With no further information regarding the functional categories from the paper (since the supplemental data attachments were not working) it is hard to identify which these genes are and what feature they have. Also, with no reference data, the cultures are being compared to themselves and therefore one cannot conclude if the continuous culture has decreased its expressen of certain genes or if the mineral culture has increased its expression. The one thing one can conclude though, is that their is a difference in how the two types of cultures are being expressed and that these results are statistically significant. 
+
+
+In the PCA plot below
+
+
+
 
 
