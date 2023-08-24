@@ -152,14 +152,18 @@ In the figure below one can find general statisics of the quality of the raw RNA
 
 ![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_raw/multiqc_raw_stats.jpg)
 
-| Statistics without reference| assembly_canu.contigs |
+| Sample Name| % Dups | % GC |
 |----------|----------|
-|   # contigs | 2 |
-|   Largest contig | 2565741 |   
-|   Total length | 2614415 |
-|   Total length (>= 1000 bp) | 2614415 |
-|   Total length (>= 10000 bp) | 2614415 |   
-|   Total length (>= 50000 bp) | 2565741|
+|   ERR2036629_1 | 96.3% | 56% |
+|   ERR2036629_2 | 95.8% | 56% |
+|   ERR2036630_1 | 96.8% | 56% |
+|   ERR2036630_2 | 96.1% | 56% |
+|   ERR2036631_1 | 82.5% | 52% |
+|   ERR2036631_2 | 81.7% | 52% |
+|   ERR2036632_1 | 87.9% | 52% |
+|   ERR2036632_2 | 87.3% | 51% |
+|   ERR2036633_1 | 96.7% | 56% |
+|   ERR2036633_2 | 96.1% | 56% |
 
 As can be seen there are two different groups, where the ERR2036629, ERR2036630 and ERR2036633 runs show similar GC and duplicate conent while ERR2036631 and ERR2036632 show similar content. The interesting part here is the GC content, where the first group has it at around 56% GC and the latter around 52% GC. This could indicate that different genes are being expressed because the transcriptomes differ in GC content. Implementing this indication together with the fact that three transcriptomes come from continuous culture, one can conclude that ERR2036629, ERR2036630 and ERR2036633 are from the contunous cultures and ERR2036631 and ERR2036632 are from the mineral culture. 
 
