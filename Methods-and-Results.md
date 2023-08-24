@@ -1,4 +1,4 @@
-In the paper by Christel et al.; Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilum, which can be found [here](https://journals.asm.org/doi/10.1128/AEM.02091-17), the researchers performed whole genome sequencing using two PabBio SMRT cells to get short reads of the DNA strain of Leptospirillum ferriphilum. 
+In the paper by Christel et al.; Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilum, which can be found [here](https://journals.asm.org/doi/10.1128/AEM.02091-17), the researchers performed whole genome sequencing using two PacBio SMRT cells to get short reads of the DNA strain of Leptospirillum ferriphilum. 
 
 # Genome Assembly
 
