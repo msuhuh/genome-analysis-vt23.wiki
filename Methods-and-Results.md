@@ -262,5 +262,8 @@ The Volcano plot above visualizes the p-value and fold change of the genes betwe
 
 One can see that even though the p-value was at 0.01, which is very low, there were still a lot of genes that showed statistical significance (change didn't happen by chance). There are also more genes on the left side cluster, where the fold change has negative value. This indicates that a lot of the genes have higher expression in the mineral cultures. 
 
+# Overall conclusion
+
+The pipeline works as the annotated de novo genome of Leptospirillum ferriphillum that was created in this project shows similar values in the quality metrics as in the paper. A synteny comparison was conducted between the assebled genome created in this project and the reference genome used in the paper, and the results showed a high level of similarity. As for the RNA reads, they were quality checked and trimmed, then mapped to the assembled genome and each step showed positive results. The following differential analysis proved that the two different types of culture, continuous vs. mineral, had statisical significance in their different gene expression. 
 
 
