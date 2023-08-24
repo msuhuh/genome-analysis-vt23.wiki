@@ -135,28 +135,23 @@ For this project, in order to perform differential expression analysis the data 
 
 #### Method 
 
-The quality checks were run using the software FastQC and then summarized with the software MultiqC, and the trimming was done using Trimmomatic. 
+The quality checks were run using the software FastQC and then summarized with the software MultiqC, and the trimming was done using Trimmomatic. The following pipeline was used for FastQC: 
 
     for file in "$in_folder"/*.fastq.gz; do
       fastqc -t 4 -o "$out_folder" "$file"
     done
 
+where `-t` is the number of threads and `-o` the output directory. 
+
+With the output from FastQC a summary was obtained by running MultiQQ.
+
+
 #### Results
 
-In the table below one can find general statisics of the quality of the raw RNA reads. 
+In the table below one can find general statisics of the quality of the raw RNA reads from the MultiQC report. 
 
-Sample Name | % GC | Total seq | 
--- | -- | -- | 
-ERR2036629_1 | 56% | 24278349| 
-ERR2036629_2 | 56% | 24278349| 
-ERR2036630_1 | 56% | 25190273 | 
-ERR2036630_2 | 56% | 25190273 | 
-ERR2036631_1 | 52% | 20554133 |
-ERR2036631_2 | 52% | 20554133 | 
-ERR2036632_1 | 52% | 27121727 | 
-ERR2036632_2 | 51% | 27121727 | 
-ERR2036633_1 | 56% | 24900532| 
-ERR2036633_2 | 56% | 24900532| 
+![](https://github.com/msuhuh/genome-analysis-vt23/blob/main/analyses/04_RNA_preprocessing/multiqc_raw/multiqc_raw_stats.jpg)
+
 
 
 # Mapping reads to assembly
